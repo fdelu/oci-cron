@@ -1,3 +1,2 @@
-testresources
 requests
-oci
+cryptography

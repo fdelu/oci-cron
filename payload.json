@@ -8,15 +8,15 @@
     "availabilityDomain": "",
     "sourceDetails": {
         "sourceType": "image",
-        "imageId": "",
-        "bootVolumeSizeInGBs": 0,
-        "bootVolumeVpusPerGB": 20
+        "imageId": ""
     },
     "createVnicDetails": {
         "assignPublicIp": true,
         "subnetId": "",
-        "assignPrivateDnsRecord": true
+        "assignPrivateDnsRecord": true,
+        "assignIpv6Ip": false
     },
+    "isPvEncryptionInTransitEnabled": true,
     "agentConfig": {
         "pluginsConfig": [
             {
@@ -28,12 +28,24 @@
                 "desiredState": "DISABLED"
             },
             {
-                "name": "Oracle Autonomous Linux",
+                "name": "OS Management Hub Agent",
                 "desiredState": "DISABLED"
             },
             {
-                "name": "OS Management Service Agent",
+                "name": "Management Agent",
+                "desiredState": "DISABLED"
+            },
+            {
+                "name": "Fleet Application Management Service",
+                "desiredState": "DISABLED"
+            },
+            {
+                "name": "Custom Logs Monitoring",
                 "desiredState": "ENABLED"
+            },
+            {
+                "name": "Compute RDMA GPU Monitoring",
+                "desiredState": "DISABLED"
             },
             {
                 "name": "Compute Instance Run Command",
@@ -41,6 +53,18 @@
             },
             {
                 "name": "Compute Instance Monitoring",
+                "desiredState": "ENABLED"
+            },
+            {
+                "name": "Compute HPC RDMA Auto-Configuration",
+                "desiredState": "DISABLED"
+            },
+            {
+                "name": "Compute HPC RDMA Authentication",
+                "desiredState": "DISABLED"
+            },
+            {
+                "name": "Cloud Guard Workload Protection",
                 "desiredState": "ENABLED"
             },
             {
@@ -58,7 +82,7 @@
     "definedTags": {},
     "freeformTags": {},
     "instanceOptions": {
-        "areLegacyImdsEndpointsDisabled": false
+        "areLegacyImdsEndpointsDisabled": true
     },
     "availabilityConfig": {
         "recoveryAction": "RESTORE_INSTANCE"
