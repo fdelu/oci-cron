@@ -2,7 +2,12 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-OUT_ZIP="${1:-$ROOT_DIR/function.zip}"
+RAW_OUT_ZIP="${1:-$ROOT_DIR/function.zip}"
+if [[ "$RAW_OUT_ZIP" = /* ]]; then
+  OUT_ZIP="$RAW_OUT_ZIP"
+else
+  OUT_ZIP="$PWD/$RAW_OUT_ZIP"
+fi
 BUILD_DIR="$(mktemp -d)"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 
